@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wildfire Watch</title>
+  <script type="module" src="https://js.arcgis.com/5.2/"></script>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="app.js"></script>
+</head>
+
+<body>
+  <aside id="sidebar">
+    <h1>Wildfire Watch</h1>
+    <p id="status">Loading…</p>
+    <ol id="fire-list"></ol>
+  </aside>
+  <arcgis-map id="viewDiv" basemap="arcgis/topographic" center="-120,38" zoom="5">
+    <arcgis-search slot="top-right"></arcgis-search>
+    <arcgis-legend slot="bottom-right"></arcgis-legend>
+  </arcgis-map>
+</body>
+
+</html>
