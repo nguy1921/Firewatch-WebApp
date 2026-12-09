@@ -1,23 +1,24 @@
-// CONSTANTS
+// ---------- 1. Configuration ----------
 const FIRE_URL = "https://services9.arcgis.com/RHVPKKiFTONKtxq3/ArcGIS/rest/services/USA_Wildfires_v1/FeatureServer/1";
 const NAME_FIELD = "IncidentName";
 const ACRES_FIELD = "GISAcres";
 const API_KEY = "AAPTaifnmlyR3PiN9KxFnLAsc1g..iE2nhKCO6ndeyM4X_qCiMx5N9GMsLrVmBV_lb_W_7mzBaJ4PRATcMPxAFbxMyuK0n6rQMTj5L3wYwhlQW2XNcAXLUAsZ9H-vYAwoDxzyfobix5ZeoGndexY6-apXob3zBgzIskrIuv2AXW1yPEEY3IfLRzJRv5w0ymz4n3Z88u0IfSNavceO9PLaFno3FsRWl5EaBoENLyP4AwXGZfSWdWHKsRGHE8ErOoSgyxp3UNAyJtdGr-nER8k.AT1_DUubYqbr";
 
-
+// ---------- 2. Load SDK modules ----------
 const [esriConfig, FeatureLayer] = await $arcgis.import([
   "@arcgis/core/config.js",
-  "@arcgis/core/layers/FeatureLayer.js",
-]);
-esriConfig.apiKey = API_KEY;
+  "@arcgis/core/layers/FeatureLayer.js",]);
 
+esriConfig.apiKey = API_KEY;
 loadTopFires();   // starts immediately, independent of the map
 
+// ---------- 3. Set up the map ----------
 const mapEl = document.querySelector("arcgis-map");
 mapEl.basemap = "arcgis/topographic";   // set only after the key exists
 await mapEl.viewOnReady();
 const view = mapEl.view;
 
+// ---------- 4. Add the wildfire layer ----------
 const fires = new FeatureLayer({
   url: FIRE_URL,
   outFields: ["*"],
@@ -30,7 +31,7 @@ const fires = new FeatureLayer({
 });
 mapEl.map.add(fires);
 
-// List the 20 largest fires (REST API call without SDK)
+// ---------- 5. Sidebar (via REST API call without SDK) the REST API ---------- 
 async function loadTopFires() {
   const status = document.getElementById("status");
   try {
@@ -64,7 +65,7 @@ async function loadTopFires() {
   }
 }
 
-// Spatial query => click the map to find fires within 50miles
+// ---------- 6. Spatial query => click the map to find fires within 50miles ----------
 view.on("click", async (event) => {
   const q = fires.createQuery();
   q.geometry = event.mapPoint;
