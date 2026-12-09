@@ -5,6 +5,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>FirewatchWebApp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet" />
   <script type="module" src="https://js.arcgis.com/5.2/"></script>
   <link rel="stylesheet" href="styles.css" />
   <script type="module" src="app.js"></script>
@@ -12,9 +15,21 @@
 
 <body>
   <aside id="sidebar">
-    <h1>Firewatch</h1>
-    <p id="status">Loading…</p>
-    <ol id="fire-list"></ol>
+    <header>
+      <h1 class="fire-title">Firewatch</h1>
+      <p class="tagline">Live US wildfire perimeters</p>
+    </header>
+
+    <section aria-labelledby="list-heading">
+      <h2 id="list-heading" class="section-label">Largest fires right now</h2>
+      <p id="status" role="status">Loading…</p>
+      <ol id="fire-list"></ol>
+    </section>
+
+    <footer>
+      <p>Data: ArcGIS Living Atlas, USA Current Wildfires (perimeters).</p>
+      <p id="updated"></p>
+    </footer>
   </aside>
   <arcgis-map id="viewDiv" basemap="arcgis/topographic" center="-120,38" zoom="5">
     <arcgis-search slot="top-right"></arcgis-search>
